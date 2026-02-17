@@ -1,0 +1,672 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>Conditional Causal Discovery Interface</title>
+
+    <link rel="stylesheet" href="css/reveal.css">
+    <link rel="stylesheet" href="css/theme/white.css">
+
+    <!-- Theme used for syntax highlighting of code -->
+    <link rel="stylesheet" href="lib/css/zenburn.css">
+
+    <!-- Printing and PDF exports -->
+    <script>
+      var link = document.createElement( 'link' );
+      link.rel = 'stylesheet';
+      link.type = 'text/css';
+      link.href = window.location.search.match( /print-pdf/gi ) ? 'css/print/pdf.css' : 'css/print/paper.css';
+      document.getElementsByTagName( 'head' )[0].appendChild( link );
+    </script>
+  </head>
+  
+  <body>
+    <div class="reveal">
+    <div class="slides">
+      <!-- Title Slide -->
+            <section class="title-slide" data-background-image="img/fujitsu.gif" data-background-opacity=".2">
+                <h1>Conditional Causal Discovery Interface</h1>
+                <h2>Enhancing Convincingness, Variety, and Discoverability</h2>
+                <p style="margin-top: 2em;">G-RIPS Sendai 2024 | Fujitsu Group</p>
+                <div class="team-info">
+                    <p><strong>Team:</strong> John Forde, Gaspar Mendez, Akane Okubo, Daniel Quigley, Renji Sakamoto</p>
+                    <p><strong>Mentors:</strong> Fabiana Ferracina, Jorge Gutierrez, Hiroyuki Higuchi</p>
+                </div>
+                <img src="img/mccslogo.png" alt="Team Fujitsu" style="border: none; box-shadow: none; width:5%">
+                <img src="img/kenichi_main.png" alt="Team Fujitsu" style="border: none; box-shadow: none; width:5%">
+            </section>
+            <section>
+              <img src="img/team-fujitsu.jpg" alt="Team Fujitsu" style="width:80%">
+              <p class="image-caption">Left to right: Renji Sakamoto, Akane Okubo, Fabiana Ferracina, Gaspar Mendez, Hiroyuki Higuchi, 
+                Jorge Gutierrez, Daniel Quigley, John Forde
+              </p>
+            </section>
+
+            <!-- Overview -->
+            <section>
+                <h2>Overview</h2>
+                <ul>
+                    <li class="fragment">Problem: Understanding complex causal relationships in data</li>
+                    <li class="fragment">Challenge: "Spaghetti graphs" are hard to interpret and compare</li>
+                    <li class="fragment">Solution: Interactive interface promoting CVD principles</li>
+                    <li class="fragment">Demo: Live walkthrough of the interface</li>
+                    <li class="fragment">Future: Extensions and research directions</li>
+                </ul>
+            </section>
+
+            <!-- Problem Statement -->
+            <section>
+                <section>
+                    <h2>The Causality Challenge</h2>
+                    <div class="highlight-box">
+                        <strong>"A is the cause of B"</strong> - seemingly simple, but has profound implications across domains:
+                        mathematics, computer science, philosophy, and social sciences
+                    </div>
+                    <ul class="fragment">
+                        <li>Traditional approach: Single causal graph (DirectLiNGAM)</li>
+                        <li>Wide Learning™: Multiple graphs under different conditions</li>
+                        <li>Problem: Too many graphs to comprehend effectively</li>
+                    </ul>
+                </section>
+                
+                <section data-background-image="img/spaghetti.jpg" data-background-opacity=".2">
+                    <h2>The "Spaghetti Graph" Problem</h2>
+                    <img src="img/messy_spaghetti.png" alt="Messy Spaghetti Graph">
+                    <p class="image-caption">Complex causal graphs are inherently difficult to interpret</p>
+                </section>
+            </section>
+
+            <!-- CVD Framework -->
+            <section>
+                <section>
+                    <h2>CVD: Our Design Framework</h2>
+                    <div class="cvd-triangle">
+                        <p><strong>C</strong>onvincingness ↔ <strong>V</strong>ariety ↔ <strong>D</strong>iscoverability</p>
+                        <p><img src="img/cvd-triangle.png" alt="CVD Triangle" style="width:50%;"></p>
+                    </div>
+                </section>
+                <section>
+                  <h2>CV/CD/VD</h2>
+                  <div class="highlight-box">
+                      <strong>Assumptions:</strong>convincingness
+                        goes at least as explainability; variety goes at least as the Rashomon set; discoverability
+                        goes at least as uncovering new or unexpected causal relationships. 
+                  </div>
+<p  class="fragment">We consider these interactions interact:</p>
+                  <ul>
+<li class="fragment">CV - we explore by explanation of elements of the Rashomon set with similarities</li>
+<li class="fragment">CD - we explore by understanding how and why these causalities came to be through 
+  independent or directed evaluation of evidence</li>
+
+<li class="fragment">VD - we explore by choosing elements from the Rashomon set that have new or
+unexpected results</li>
+                  </ul>
+              </section>
+                
+                <section>
+                    <img src="img/flow_chart_lib.png" alt="Model Library Approach">
+                </section>
+                
+                <section>
+                    <img src="img/flow_chart_builder.png" alt="Model Builder Approach">
+                </section>
+                
+                <section>
+                    <img src="img/flow_chart_simplifier.png" alt="Model Simplifier Approach">
+                </section>
+                
+            </section>
+
+            <!-- Background: -->
+            <section>
+              <section data-background-image="img/graph.gif" data-background-opacity=".2"><h2>Understanding the Background and Necessary Tools
+              </h2></section>
+                <!-- DAG Definition -->
+  <section>
+    <h2>Directed Acyclic Graphs (DAGs)</h2>
+    <p>Mathematical foundation for representing causal structures</p>
+    <div style="display: flex; align-items: center; gap: 2rem;">
+      <div style="flex: 1;">
+    <ul>
+      <li class="fragment"><strong>Nodes:</strong> Variables in the system</li>
+      <li class="fragment"><strong>Directed edges:</strong> Causal relationships</li>
+      <li class="fragment"><strong>Acyclic:</strong> No variable causes itself</li>
+      <li class="fragment"><strong>Constraint:</strong> Prevents circular causality</li>
+    </ul>
+    </div>
+    <div style="flex: 1;">
+    <img src="img/fork-chain-collider.png" alt="DAGs" style="width:90%;">
+    </div>
+    </div>
+  </section>
+
+  <!-- Causal Discovery -->
+  <section>
+    <h2>Causal Discovery</h2>
+    <p>Recovering DAG representations from observational data</p>
+    <p><strong>Key Challenge:</strong> Given only probability distributions, 
+      you can identify a <strong>Markov equivalence class</strong> — multiple DAGs that are statistically indistinguishable</p>
+      <img src="img/causal_discovery.png" alt="Causal Discovery" style="width:90%;">
+    </section>
+
+  <!-- Structural Equation Model -->
+  <section>
+    <h2>Structural Equation Model (SEM)</h2>
+    <p>A Pearlean description of causality</p>
+    <p>\(M_{SEM} = (U, V, F, P)\)</p>
+    <ul>
+      <li class="fragment"><strong>U:</strong> Exogenous variables (external factors)</li>
+      <li class="fragment"><strong>V:</strong> Endogenous variables (observed)</li>
+      <li class="fragment"><strong>F:</strong> Functions defining relationships</li>
+      <li class="fragment"><strong>P:</strong> Joint probability distribution</li>
+    </ul>
+  </section>
+
+  <!-- DirectLiNGAM Part 1 -->
+  <section>
+    <h2>Direct Linear Non-Gaussian Acyclic Model</h2>
+    <p><strong>Resolves ambiguity by exploiting non-Gaussianity</strong></p>
+    <p>Result: Identifies a <strong>unique DAG</strong> rather than an equivalence class</p>
+    <div class="fragment highlight-box">
+      <ul>
+      <li>Variables are <strong>continuous</strong></li>
+      <li>Relationships are <strong>linear</strong></li>
+      <li>Noise terms are <strong>mutually independent</strong></li>
+      <li>Noise terms are <strong>non-Gaussian</strong></li>
+    </ul></div>
+  </section>
+
+
+  <!-- DirectLiNGAM Algorithm -->
+  <section>
+    <h2>DirectLiNGAM: Algorithm</h2>
+    <p>Iterative process to identify causal ordering</p>
+    <div style="display: flex; align-items: center; gap: 2rem;">
+      <div style="flex: 1;">
+    <ol>
+      <li class="fragment">Find exogenous variables (no parents)</li>
+      <li class="fragment">Test which variable's residuals are most independent</li>
+      <li class="fragment">Remove that variable and repeat</li>
+      <li class="fragment">Build unique causal structure</li>
+    </ol>
+    </div>
+    <div style="flex: 1;">
+    <img src="img/directlingam.png" alt="Direct LiNGAM" style="width:80%;">
+    </div>
+    </div>
+  </section>
+
+  <!-- DirectLiNGAM Example -->
+  <section data-background-image="img/summer.jpg" data-background-opacity=".1">
+    <h2>DirectLiNGAM: Example</h2>
+    <p>Variables: Temperature, Ice Cream Sales, Drowning Deaths</p>
+    <ul>
+      <li><strong>Step 1:</strong> Test all variables — Temperature's residuals are most independent → no parents</li>
+      <li><strong>Step 2:</strong> Remove Temperature, test remaining — Ice Cream Sales is independent</li>
+      <li><strong>Step 3:</strong> Only Drowning Deaths left</li>
+      <li><strong>Result:</strong> Temperature → Ice Cream Sales, Temperature → Drowning Deaths</li>
+    </ul>
+    <p>Both caused by temperature, but don't cause each other!</p>
+  </section>
+
+  <!-- Wide Learning -->
+  <section>
+    <h2>Wide Learning (WL)</h2>
+    <img src="img/Fujitsucausaldiscovery.png" alt="Fujitsu Causal Discovery" style="width:30%;">
+    <p>Symbolic classification model for causal discovery</p>
+    <p>\(M_{WL} = (\text{features}, \text{combinator}, \text{evaluation})\)</p>
+    <p>Generates <strong>multiple causal graphs</strong> under different conditions</p>
+    <div class="fragment highlight-box"><ul> 
+      <li>Finds all feature combinations (up to \(K \leq 4\))</li>
+      <li>Evaluates via mutual information or entropy</li>
+      <li>Identifies which combinations contribute to outcome</li>
+      <li>Creates condition-specific causal graphs</li>
+    </ul></div>
+
+  </section>
+
+   <!-- Wide Learning Example -->
+   <section data-background-image="img/study.jpg" data-background-opacity=".1">
+    <h2>Wide Learning: Example</h2>
+    <p>Student Performance Study</p>
+      <p><strong>DirectLiNGAM:</strong></p>
+      <p>Study hours → Performance (one global graph)</p>
+      <p><strong>Wide Learning discovers:</strong></p>
+      <ul>
+        <li><strong>High stress, low sleep:</strong> Study hours have little effect</li>
+        <li><strong>Low stress, adequate sleep:</strong> Study hours strongly affect performance</li>
+        <li><strong>With tutoring:</strong> Study hours → understanding → performance</li>
+      </ul>
+  </section>
+
+
+  <!-- Rashomon Sets -->
+  <section data-background-image="img/rashomon.jpg" data-background-opacity=".2">
+    <h2>Rashomon Sets</h2>
+    <p>Set of unique, equally good explanations/models</p>
+      <p><strong>Model Multiplicity:</strong> Many structurally different models achieve nearly identical performance</p>
+    <p>Named after the film where the same event has multiple plausible accounts</p>
+    <img src="img/rashomon-3-v3.png" alt="Rashomon Set" style="width:50%;">
+  </section>
+
+
+  <!-- Model Evaluation -->
+  <section>
+    <h2>Model Evaluation Metrics</h2>
+    <p>Assess fit and select among competing DAG structures</p>
+    <div class="highlight-box">
+    <ul>
+      <li><strong>AIC:</strong> Akaike Information Criterion</li>
+      <li><strong>CFI:</strong> Comparative Fit Index</li>
+      <li><strong>RMSEA:</strong> Root Mean Square Error of Approximation</li>
+    </ul>
+    </div>
+  </section>
+
+  <!-- AIC -->
+  <section>
+    <h2>AIC: Akaike Information Criterion</h2>
+    <p>\(\text{AIC} = 2k - 2\ln(L)\)</p>
+    <ul>
+      <li><strong>k:</strong> Number of parameters</li>
+      <li><strong>L:</strong> Likelihood</li>
+      <li>Balances fit against complexity</li>
+      <li><strong>Lower AIC = better model</strong></li>
+    </ul>
+  </section>
+
+  <!-- CFI and RMSEA -->
+  <section>
+    <h2>CFI &amp; RMSEA</h2>
+    <div>
+      <h3 style="color: #FF0000;">CFI</h3>
+      <ul>
+        <li>Compares model to baseline</li>
+        <li>Range: 0 to 1, \(&gt;0.95\) is good fit</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="color: #FF0000;">RMSEA</h3>
+      <ul>
+        <li>Population fit estimate</li>
+        <li>\(&lt;0.06\) indicates good fit</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Graph Hierarchies -->
+
+  <section>
+    <h2>Graph Hierarchies</h2>
+    <p>Solution for navigating spaghetti graphs</p>
+    
+    <div style="display: flex; align-items: center; gap: 2rem;">
+      <div style="flex: 1;">
+        <ul>
+          <li>Input: Complex graph structures</li>
+          <li>Output: Numerical grades for comparison</li>
+          <li>Metrics: <strong>Incoherence</strong> and <strong>Democracy</strong></li>
+          <li>Enable discovery by properties</li>
+        </ul>
+      </div>
+      
+      <div style="flex: 1;">
+        <img src="img/democratic.png" alt="Graph hierarchy example" style="max-width: 100%; height: auto;">
+      </div>
+    </div>
+  </section>
+</section>
+
+            <!-- Interface Design Principles -->
+            <section> 
+                <section>
+                    <h3>Interface Design Principles</h3>
+                    <img src="img/sample_solution.png" alt="Sample Solution" style="width:50%;">
+                    <ol>
+                        <li class="fragment"><strong>Minimize overwhelmingness</strong> - Present information in digestible subsets</li>
+                        <li class="fragment"><strong>Storytelling approach</strong> - Build understanding progressively</li>
+                        <li class="fragment"><strong>Guided & unguided discovery</strong> - Balance exploration and direction</li>
+                        <li class="fragment"><strong>Accessibility features</strong> - Color, navigation, responsiveness</li>
+                        <li class="fragment"><strong>"Don't think, feel!"</strong> - Intuitive, interactive design</li>
+                    </ol>
+                </section>
+            </section>
+
+            <!-- Case Study Introduction -->
+            <section>
+            <section data-background-image="img/wine.jpeg" data-background-opacity=".2">
+                <h3>Case Study: Wine Quality</h3>
+                <img src="img/case_study.png" alt="Overall Case Study">
+                <p class="image-caption">A winemaker's apprentice exploring historical data to understand quality drivers</p>
+            </section>
+
+            <!-- Interface Features: Data Visualization -->
+                <section>
+                    <h3>Feature 1: Data Visualization</h3>
+                    <div class="highlight-box">
+                        <strong>Goal:</strong> Understand your dataset before exploring causality
+                    </div>
+                    <ul>
+                        <li>Data cleaning suggestions</li>
+                        <li>Descriptive statistics</li>
+                        <li>Correlation analysis (heatmap & scatterplots)</li>
+                        <li>Distribution histograms</li>
+                    </ul>
+                </section>
+                
+                <section>
+                    <h3>Data Visualization Dashboard</h3>
+                    <img src="img/data_vis_1_light.png" alt="Data Visualization 1" style="width:65%;">
+                    <p class="image-caption">Raw data, descriptive statistics, and data quality checks</p>
+                </section>
+                
+                <section>
+                    <h3>Correlation Analysis</h3>
+                    <img src="img/data_vis_2_light.png" alt="Data Visualization 2" style="width:65%;">
+                    <p class="image-caption">Pairwise correlations revealed through heatmap and scatterplots</p>
+                </section>
+                
+                <section>
+                    <h3>Wine Dataset Insights</h3>
+                    <img src="img/data_vis_3_light.png" alt="Data Visualization Insights" style="width:65%;">
+                    <div class="note-box">
+                        <strong>Key observations:</strong> FSD correlated with ~5 features, skewed distributions, low density variance
+                    </div>
+                </section>
+            </section>
+
+            <!-- Prior Knowledge Survey -->
+            <section>
+                <section>
+                    <h3>Feature 2: Prior Knowledge Survey</h3>
+                    <div class="highlight-box">
+                        <strong>Goal:</strong> Apply domain expertise to guide the model
+                    </div>
+                    <ul>
+                        <li><strong>-1 (Default):</strong> No prior knowledge</li>
+                        <li><strong>0 (Add):</strong> x causes y (specify sinks/outcomes)</li>
+                        <li><strong>1 (Add):</strong> y causes x (specify sources/actions)</li>
+                    </ul>
+                </section>
+                
+                <section>
+                    <h3>Prior Knowledge Interface</h3>
+                    <img src="img/prior_kn_1_light.png" alt="Prior Knowledge Interface" style="width:65%;">
+                    <p class="image-caption">Interactive matrix for specifying causal relationships</p>
+                </section>
+            </section>
+
+            <!-- Hierarchical Metrics -->
+            <section>
+                <section>
+                    <h3>Feature 3: Hierarchical Metrics</h3>
+                    <div style="display: flex; align-items: center; gap: 2rem;">
+                      <div style="flex: 1;">
+                    <img src="img/deminco.png" alt="Democratic Axis" style="max-height: 250px;">
+                    </div>
+                    <div style="flex: 1;">
+                            <h4>Democracy Coefficient</h4>
+                            <ul class="small-text fragment">
+                                <li>Measures "balance" of influence</li>
+                                <li>High: Many features equally important</li>
+                                <li>Low: Few features dominate</li>
+                            </ul>
+                            <h4>Incoherence Score</h4>
+                            <ul class="small-text fragment">
+                                <li>Measures graph complexity</li>
+                                <li>High: Many contradictory paths</li>
+                                <li>Low: Clear, coherent structure</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+                
+                <section>
+                    <h2>Hierarchical Visualization</h2>
+                    <img src="img/hier1.png" alt="Hierarchical Metrics" style="width:65%;"> 
+                    <p class="image-caption">Democracy vs. Incoherence scatter plot reveals graph clusters</p>
+                </section>
+            </section>
+
+            <!-- Model Builder: Guided Discovery -->
+            <section>
+                <section>
+                    <h2>Feature 4: Model Builder - Guided  Discovery</h2>
+                    <div class="highlight-box">
+                        <strong>Philosophy:</strong> Humans learn best through interaction
+                    </div>
+                    <ul>
+                        <li>Step-by-step exploration from parent to children nodes</li>
+                        <li>Path tracking and undo functionality</li>
+                        <li>Edge weight threshold filtering</li>
+                        <li>Child node preview on hover</li>
+                    </ul>
+                </section>
+                
+                <section>
+                    <h2>Guided Discovery in Action</h2>
+                    <img src="img/mb2.png" alt="Causal Discovery Model Builder" style="width:65%;">
+                    <p class="image-caption">Building causal paths interactively</p>
+                </section>
+                
+                <section>
+                    <h2>Path Tracking</h2>
+                    <div style="display: flex; align-items: center; gap: 2rem;">
+                      <div style="flex: 1;">
+                    <img src="img/st_graph.png" alt="Dashed Path">
+                    </div>
+                    <div style="flex: 1;">
+                      <img src="img/st_graph2.png" alt="Solid Path">
+                      </div>
+                      </div>
+                    <p class="image-caption">Selected nodes form a clear causal path</p>
+                </section>
+            </section>
+
+            <!-- Model Builder: Unguided Discovery -->
+            <section>
+                <section>
+                    <h2>Feature 5: Model Builder - Unguided Disco very</h2>
+                      <div style="display: flex; align-items: center; gap: 2rem;">
+                        <div style="flex: 1;">
+                            <h3>Dynamic View</h3>
+                            <ul class="small-text">
+                                <li>Interactive graph manipulation</li>
+                                <li>Physics-based layout</li>
+                                <li>Node color = flux (in/out ratio)</li>
+                                <li>Edge style = direction & magnitude</li>
+                            </ul>
+                        </div>
+                        <div style="flex: 1;">
+                            <h3>Static View</h3>
+                            <ul class="small-text">
+                                <li>Same visual encoding</li>
+                                <li>Exportable as image</li>
+                                <li>Easy sharing & comparison</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+                
+                <section>
+                    <h3>Dynamic Graph View</h3>
+                    <img src="img/caus_disc_2_light.png" alt="Causal Discovery Graph" style="width:65%;">
+                    <p class="image-caption">Interactive exploration with full graph visibility</p>
+                </section>
+                
+                <section>
+                    <h3>Static Graph View</h3>
+                    <img src="img/graph_34.png" alt="Static Representation" style="width:60%;">
+                    <p class="image-caption">Clean, exportable representation with color-coded nodes</p>
+                </section>
+            </section>
+
+            <!-- Insights & Analysis -->
+            <section>
+                <section>
+                    <h2>Feature 6: Insights & Analysis</h2>
+                    <ul>
+                        <li class="fragment"><strong>Summary Statistics:</strong> Feature ranges, averages, modes for each condition</li>
+                        <li class="fragment"><strong>Statistical Validity:</strong> CFI, AIC, RMSEA indices</li>
+                        <li class="fragment"><strong>Recipe for Success:</strong> Actionable recommendations based on models</li>
+                    </ul>
+                </section>
+                
+                <section data-background-image="img/citric_quality.png" data-background-opacity=".2">
+                    <h2>Statistical Validity</h2>
+                    <img src="img/st_va4.png" alt="Scatter and Table">
+                    <p class="image-caption">Quantitative details add convincingness to discoveries</p>
+                </section>
+                
+                <section data-background-image="img/citric_quality.png" data-background-opacity=".2">
+                    <h2>Decision-Making Support</h2>
+                    <img src="img/sample_solution.png" alt="Decision Making">
+                    <p class="image-caption">Translating causal discoveries into strategic actions</p>
+                </section>
+            </section>
+
+            <!-- Demo Section -->
+            <section class="demo-slide">
+                <h3>🎥 Interactive Demo</h3>
+                <div class="highlight-box">
+                      <video
+                      data-autoplay
+                      src="img/page1demo.mp4" style="width:85%"
+                    ></video>
+                    </p>
+                </div>
+            </section>
+            
+
+            <!-- Applications -->
+            <section>
+                <h2>Real-World Applications</h2>
+                <table style="font-size: 0.5em;">
+                    <thead>
+                        <tr>
+                            <th>Domain</th>
+                            <th>Decision-Maker</th>
+                            <th>Objective</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Healthcare</td>
+                            <td>Biopharmaceutical Firm</td>
+                            <td>Determine causality between lung cancer resistance and genes for immunotherapy R&D</td>
+                        </tr>
+                        <tr>
+                            <td>Manufacturing</td>
+                            <td>Chemical Company</td>
+                            <td>Understand causal relations among catalysts to develop new synthesis methods</td>
+                        </tr>
+                        <tr>
+                            <td>Real Estate</td>
+                            <td>Property Developer</td>
+                            <td>Rank attributes influencing house value to guide development strategy</td>
+                        </tr>
+                        <tr>
+                            <td>Food & Beverage</td>
+                            <td>Manufacturer</td>
+                            <td>Analyze determinants of product quality for QC protocols</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Future Work -->
+            <section>
+                <section>
+                    <h2>Future Directions</h2>
+                    <ol>
+                        <li class="fragment"><strong>Bootstrapping:</strong> Report which causal relationships are most supported across samples</li>
+                        <li class="fragment"><strong>Learning by playing:</strong> Touchscreen, tablet, VR integration</li>
+                        <li class="fragment"><strong>Model supplementation:</strong> Integrate latent variable models, handle confounding</li>
+                        <li class="fragment"><strong>Generative AI themes:</strong> Customize interface design based on dataset domain</li>
+                    </ol>
+                </section>
+                
+                <section>
+                    <h2>Research Extensions</h2>
+                    <ul>
+                        <li class="fragment"><strong>Prior Knowledge:</strong> Advanced identification techniques for chains, forks, and colliders</li>
+                        <li class="fragment"><strong>Accessibility:</strong> Full WCAG compliance, multi-modal interaction</li>
+                        <li class="fragment"><strong>Domain Expertise:</strong> Customized interfaces for different user types (scientists, managers, regulators)</li>
+                        <li class="fragment"><strong>Statistical Enhancements:</strong> Automated model comparison and selection</li>
+                    </ul>
+                </section>
+            </section>
+
+
+            <!-- Thank You -->
+            <section class="title-slide">
+              <div style="display: flex; align-items: center; gap: 2rem;">
+                <div style="flex: 1;">
+                <h2>Thank You!</h2>
+                <h3>Questions?</h3>
+                <a href="" target="_blank">
+                <div style="margin-top: 3em; font-size: 1em;">
+                    <p><strong>G-RIPS Sendai 2024</strong></p>
+                    <p>Fujitsu Causal Discovery Project</p>
+                  </div>
+                </a>
+                <div>
+                    <p class="highlight-box" style="margin-top: 2em;">
+                        <em>"Kaze ga fukeba, okeya ga moukaru"</em><br>
+                        When the wind blows, the barrel-makers profit.
+                    </p>
+                </div>
+                </div>
+                <div style="flex: 1;">
+                <img src="img/kenichi_pekori.png" alt="Kenichi Pekori" style="border: none; box-shadow: none; width:100%">
+                </div>
+                </div>
+            </section>
+	
+      </div>
+      </div>
+
+      <style>
+        /* Reduce paragraph font size for reveal.js night theme */
+       .reveal .slides p,
+       .reveal .slides ul,
+       .reveal .slides ol  {
+            font-size: 0.8em; /* Adjust this value as needed (e.g., 0.95em, 16px, etc.) */
+        }
+        .highlight-box {
+          background: #FFCCCC;
+          border: 2px solid #FF0000;
+          padding: 15px;
+          border-radius: 8px;
+          margin: 15px 0;
+      }
+        </style>
+
+
+    <script src="lib/js/head.min.js"></script>
+    <script src="js/reveal.js"></script>
+
+    <script>
+      // More info about config & dependencies:
+      // - https://github.com/hakimel/reveal.js#configuration
+      // - https://github.com/hakimel/reveal.js#dependencies
+      Reveal.initialize({
+      slideNumber: 'c/t',
+      autoPlayMedia: true,
+      math: {
+      mathjax: 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.0/MathJax.js',
+      config: 'TeX-AMS_HTML-full'  // See http://docs.mathjax.org/en/latest/config-files.html
+      },
+      dependencies: [
+      { src: 'plugin/markdown/marked.js' },
+      { src: 'plugin/markdown/markdown.js' },
+      { src: 'plugin/notes/notes.js', async: true },
+      { src: 'plugin/highlight/highlight.js', async: true, callback: function() { hljs.initHighlightingOnLoad(); } },
+      { src: 'plugin/math/math.js', async: true }
+      ]
+      });
+    </script>
+  </body>
+</html>
